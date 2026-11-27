@@ -6,13 +6,13 @@ namespace QuotesProject.Data;
 public class QuotesRepository : IQuotesRepository
 {
     private readonly string _path;
-    private readonly List<Quote> _quotes;
+    private readonly List<QuoteEntity> _quotes;
 
     public QuotesRepository(IWebHostEnvironment env)
     {
         _path = Path.Combine(env.ContentRootPath, "Data", "quotes.json");
         var json = File.ReadAllText(_path);
-        _quotes = JsonSerializer.Deserialize<List<Quote>>(json,
+        _quotes = JsonSerializer.Deserialize<List<QuoteEntity>>(json,
             new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? new();
     }
     
