@@ -1,0 +1,59 @@
+import '../App.css'
+import {useState} from "react";
+import {useQuery} from '@tanstack/react-query'
+
+type Quote = {
+    id: number;
+    content: string;
+    author: string;
+}
+
+export default function Demotivational() {
+    const [usedIds, setUsedIds] = useState<number[]>([]);
+    const [quoteId, setQuoteId] = useState<number | null>(null);
+
+    const {data: ids} = useQuery({
+        queryKey: ['quote-ids'],
+        queryFn: async () => {
+            const res = await fetch('/api/quotes/ids')
+            if (!res.ok) throw new Error('Failed to load ids')
+            return (await res.json()) as number[];
+        },
+    })
+
+    const {data: quote} = useQuery({
+        queryKey: ['quote', quoteId],
+        queryFn: async () => {
+            const res = await fetch(`/api/quotes/${quoteId}`)
+            if (!res.ok) throw new Error('Failed to load ids')
+            return (await res.json()) as Quote;
+        },
+        enabled: quoteId !== null,
+    })
+
+    function getRandomQuoteId(): void {
+        if (!ids || ids.length === 0) return;
+
+        const remaining = ids.filter(id => !usedIds.includes(id));
+        const pool = remaining.length > 0 ? remaining : ids;
+        const next = pool[Math.floor(Math.random() * pool.length)];
+
+        setUsedIds(remaining.length > 0 ? [...usedIds, next] : [next]);
+        setQuoteId(next);
+    }
+
+    return (
+        <div className="background-div flex flex-1 flex-col w-full">
+            <h1 className="...">DEMOTIVATIONAL QUOTES</h1>
+
+            <div className="text-center p-5 flex flex-1 flex-col items-center">
+                <p className="backdrop-blur-sm p-4 rounded-lg text-2xl sm:text-7xl mx-4 sm:mx-32 my-auto wrap-break-word">
+                    {quote ? quote.content : "Click on the button to get something uninspirational!"}
+                </p>
+                <button onClick={() => {getRandomQuoteId()}} className="">
+                    New quote
+                </button>
+            </div>
+        </div>
+    )
+}
