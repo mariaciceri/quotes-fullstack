@@ -6,5 +6,5 @@ public interface IQuotesRepository
 {
     QuoteEntity GetQuote(int id);
     Task<QuoteEntity> Create(Quote quote);
-    void Delete(int id);
+    Task Delete(int id);
 }
