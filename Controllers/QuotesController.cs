@@ -35,9 +35,10 @@ public class QuotesController(IQuotesRepository repository) : ControllerBase
     }
     
     [HttpDelete("{id}")]
-    public IActionResult DeleteQuote(int id)
+    public async Task<IActionResult> DeleteQuote(int id)
     {
-        return NoContent();
+        var deleted = await repository.Delete(id);
+        return deleted ? NoContent() : NotFound();
     }
     
 }
