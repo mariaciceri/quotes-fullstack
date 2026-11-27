@@ -32,13 +32,13 @@ public class QuotesRepository : IQuotesRepository
         return quote;
     }
 
-    public async Task<QuoteEntity> Create(Quote quote)
+    public async Task<QuoteEntity> Create(QuoteEntity quote)
     {
-        QuoteEntity newQuote = QuoteMapper.ToEntity(quote);
-        _quotes.Add(newQuote);
+        quote.Id = _quotes.Count == 0 ? 1 : _quotes.Max(q => q.Id) + 1;
+        _quotes.Add(quote);
         await File.WriteAllTextAsync(_path, JsonSerializer.Serialize(_quotes, Options));
         
-        return newQuote;
+        return quote;
     }
 
     public async Task Delete(int id)
