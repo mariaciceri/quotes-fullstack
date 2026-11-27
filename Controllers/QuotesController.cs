@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using QuotesProject.Data;
+using QuotesProject.Mapper;
 
 namespace QuotesProject.Controllers;
 
@@ -10,7 +11,10 @@ public class QuotesController(IQuotesRepository repository) : ControllerBase
     [HttpGet("{id}")]
     public IActionResult GetById(int id)
     {
-        return Ok("Hello World!");
+        var quote = repository.GetQuote(id);
+        if (quote == null) return NotFound();
+        
+        return Ok(QuoteMapper.ToQuote(quote));
     }
     
     [HttpPost]
