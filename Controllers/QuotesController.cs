@@ -17,6 +17,13 @@ public class QuotesController(IQuotesRepository repository) : ControllerBase
         
         return Ok(QuoteMapper.ToQuote(quote));
     }
+
+    [HttpGet("ids")]
+    public IActionResult GetAllIds()
+    {
+        var allIds = repository.GetAllIds();
+        return Ok(allIds);
+    }
     
     [HttpPost]
     public async Task<IActionResult> AddQuote(CreateQuoteDto quote)
