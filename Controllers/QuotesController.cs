@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using QuotesProject.Data;
 using QuotesProject.Mapper;
+using QuotesProject.Models;
 
 namespace QuotesProject.Controllers;
 
@@ -18,9 +19,13 @@ public class QuotesController(IQuotesRepository repository) : ControllerBase
     }
     
     [HttpPost]
-    public IActionResult AddQuote()
+    public async Task<IActionResult> AddQuote(CreateQuoteDto quote)
     {
-        return Created();
+        var newQuote = await repository.Create(QuoteMapper.ToEntity(quote));
+        return CreatedAtAction(
+            nameof(GetById),
+            new { id = newQuote.Id },
+            QuoteMapper.ToQuote(newQuote));
     }
 
     [HttpPut("{id}")]
