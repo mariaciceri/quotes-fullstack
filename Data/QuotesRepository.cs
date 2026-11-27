@@ -15,6 +15,11 @@ public class QuotesRepository : IQuotesRepository
         _quotes = JsonSerializer.Deserialize<List<QuoteEntity>>(json,
             new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? new();
     }
+
+    public List<int> GetAllIds()
+    {
+        return _quotes.Select(x => x.Id).ToList();
+    }
     
     public Quote GetQuote(int id)
     {
