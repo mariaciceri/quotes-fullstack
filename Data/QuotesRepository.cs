@@ -41,15 +41,16 @@ public class QuotesRepository : IQuotesRepository
         return quote;
     }
 
-    public async Task Delete(int id)
+    public async Task<bool> Delete(int id)
     {
         var quote = _quotes.Find(x => x.Id == id);
         if (quote == null) 
         {
-            throw new KeyNotFoundException();
+            return false;
         }
         _quotes.Remove(quote);
-        File.WriteAllText(_path, JsonSerializer.Serialize(_quotes, Options));
+        await File.WriteAllTextAsync(_path, JsonSerializer.Serialize(_quotes, Options));
+        return true;
     }
     
     private static readonly JsonSerializerOptions Options = new()
