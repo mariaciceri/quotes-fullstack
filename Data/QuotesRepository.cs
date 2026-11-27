@@ -1,0 +1,38 @@
+using System.Text.Json;
+using QuotesProject.Models;
+
+namespace QuotesProject.Data;
+
+public class QuotesRepository : IQuotesRepository
+{
+    private readonly string _path;
+    private readonly List<Quote> _quotes;
+
+    public QuotesRepository(IWebHostEnvironment env)
+    {
+        _path = Path.Combine(env.ContentRootPath, "Data", "quotes.json");
+        var json = File.ReadAllText(_path);
+        _quotes = JsonSerializer.Deserialize<List<Quote>>(json,
+            new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? new();
+    }
+    
+    public Quote GetQuote(int id)
+    {
+        throw new NotImplementedException();
+    }
+
+    public IEnumerable<Quote> GetAll()
+    {
+        throw new NotImplementedException();
+    }
+
+    public Quote Create()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void Delete(int id)
+    {
+        throw new NotImplementedException();
+    }
+}
