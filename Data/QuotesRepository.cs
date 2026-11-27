@@ -21,12 +21,12 @@ public class QuotesRepository : IQuotesRepository
         return _quotes.Select(x => x.Id).ToList();
     }
     
-    public QuoteEntity GetQuote(int id)
+    public QuoteEntity? GetQuote(int id)
     {
         var quote = _quotes.Find(x => x.Id == id);
         if (quote == null)
         {
-            throw new KeyNotFoundException();
+            return null;
         }
 
         return quote;
