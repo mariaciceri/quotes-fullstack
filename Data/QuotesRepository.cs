@@ -32,14 +32,13 @@ public class QuotesRepository : IQuotesRepository
         return quote;
     }
 
-    public IEnumerable<Quote> GetAll()
+    public async Task<QuoteEntity> Create(Quote quote)
     {
-        throw new NotImplementedException();
-    }
-
-    public Quote Create()
-    {
-        throw new NotImplementedException();
+        QuoteEntity newQuote = QuoteMapper.ToEntity(quote);
+        _quotes.Add(newQuote);
+        await File.WriteAllTextAsync(_path, JsonSerializer.Serialize(_quotes, Options));
+        
+        return newQuote;
     }
 
     public void Delete(int id)
