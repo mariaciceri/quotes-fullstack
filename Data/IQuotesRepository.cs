@@ -4,8 +4,7 @@ namespace QuotesProject.Data;
 
 public interface IQuotesRepository
 {
-    Quote GetQuote(int id);
-    IEnumerable<Quote> GetAll();
-    Quote Create();
+    QuoteEntity GetQuote(int id);
+    QuoteEntity Create(Quote quote);
     void Delete(int id);
 }
