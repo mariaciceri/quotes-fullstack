@@ -5,6 +5,6 @@ namespace QuotesProject.Data;
 public interface IQuotesRepository
 {
     QuoteEntity? GetQuote(int id);
-    Task<QuoteEntity> Create(Quote quote);
-    Task Delete(int id);
+    Task<QuoteEntity> Create(QuoteEntity quote);
+    Task<bool> Delete(int id);
 }
