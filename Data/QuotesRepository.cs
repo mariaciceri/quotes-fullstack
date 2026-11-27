@@ -1,4 +1,5 @@
 using System.Text.Json;
+using QuotesProject.Mapper;
 using QuotesProject.Models;
 
 namespace QuotesProject.Data;
@@ -12,8 +13,7 @@ public class QuotesRepository : IQuotesRepository
     {
         _path = Path.Combine(env.ContentRootPath, "Data", "quotes.json");
         var json = File.ReadAllText(_path);
-        _quotes = JsonSerializer.Deserialize<List<QuoteEntity>>(json,
-            new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? new();
+        _quotes = JsonSerializer.Deserialize<List<QuoteEntity>>(json, Options) ?? new();
     }
 
     public List<int> GetAllIds()
@@ -45,4 +45,11 @@ public class QuotesRepository : IQuotesRepository
     {
         throw new NotImplementedException();
     }
+    
+    private static readonly JsonSerializerOptions Options = new()
+    {
+        PropertyNameCaseInsensitive = true,
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        WriteIndented = true
+    };
 }
