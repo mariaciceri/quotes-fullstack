@@ -21,9 +21,15 @@ public class QuotesRepository : IQuotesRepository
         return _quotes.Select(x => x.Id).ToList();
     }
     
-    public Quote GetQuote(int id)
+    public QuoteEntity GetQuote(int id)
     {
-        throw new NotImplementedException();
+        var quote = _quotes.Find(x => x.Id == id);
+        if (quote == null)
+        {
+            throw new KeyNotFoundException();
+        }
+
+        return quote;
     }
 
     public IEnumerable<Quote> GetAll()
