@@ -1,0 +1,24 @@
+services:
+  mssql_db:
+    container_name: quotes-db
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
+    ports:
+      - "1433:1433"
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db_data:/var/opt/mssql
+  
+  quotesproject:
+    container_name: quoties
+    image: quotesproject
+    build: ./Quoties.Api
+    ports:
+      - "5244:8080"
+    environment:
+      ConnectionStrings__QuotiesDb: ${DB_CONNECTION_STRING}
+
+volumes:
+  db_data:

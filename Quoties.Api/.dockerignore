@@ -1,0 +1,5 @@
+bin/
+obj/
+Quoties.FE/node_modules/
+wwwroot/app/
+.vite/
