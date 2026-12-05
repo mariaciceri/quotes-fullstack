@@ -5,6 +5,15 @@ import Button from "./Button.tsx";
 import MoodPicker, {type Mood} from './MoodPicker'
 import AddQuoteModal from "./AddQuoteModal.tsx";
 
+const moods: Mood[] = [
+    {id: 1, name: 'Mondayish', description: 'It might not be, but you feel the hell out of it.'},
+    {id: 2, name: 'Low Battery', description: "Running at 1%, about to die, can't perform tasks."},
+    {id: 3, name: 'Overthinking', description: 'Your brain has 47 tabs open, and one of them is playing music.'},
+    {id: 4, name: 'Mildly Doomed', description: 'Nothing is wrong or happening, or is it?'},
+    {id: 5, name: 'Need Snacks', description: 'This is not a mood problem. This is a lunch problem.'},
+]
+
+
 type Quote = {
     id: number;
     content: string;
