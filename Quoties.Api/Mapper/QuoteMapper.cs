@@ -4,9 +4,9 @@ namespace QuotesProject.Mapper;
 
 public static class QuoteMapper
 {
-    public static Quote ToQuote(QuoteEntity q) => new(q.Id, q.Quote, q.Author);
+    public static QuoteDto ToQuote(QuoteEntity q) => new(q.Id, q.Quote, q.Author);
 
-    public static QuoteEntity ToEntity(Quote qe) => new()
+    public static QuoteEntity ToEntity(QuoteDto qe) => new()
     {
         Id = qe.Id,
         Quote = qe.Content,
