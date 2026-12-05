@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Gabriela&family=Londrina+Shadow&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-gabriela: 'Gabriela', serif;
+  --font-londrina: 'Londrina Shadow', cursive;
+}
+
+body {
+  font-family: var(--font-gabriela);
+}
+
+.landing-bg {
+  background: linear-gradient(
+          120deg,
+          #ffffff,
+          #f5f5f4,
+          #e1e7e9,
+          #faf9f6,
+          #ffffff
+  );
+  background-size: 300% 300%;
+  animation: landing-drift 15s ease-in-out infinite;
+}
+
+@keyframes landing-drift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-bg {
+    animation: none;
+  }
+}

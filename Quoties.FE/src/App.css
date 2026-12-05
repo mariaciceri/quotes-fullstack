@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --color-light: var(--color-pink-50);
+  --color-dark: var(--color-pink-900);
+  --color-nav: var(--color-blue-950)
+}
+
+.background-div {
+  background-image: url("./assets/dreamybunnybackground.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  background-color: #a876c3;
+}
