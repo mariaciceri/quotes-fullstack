@@ -2,4 +2,5 @@
   <Folder Name="/Quoties.Api/">
     <Project Path="Quoties.Api/QuotesProject.csproj" />
   </Folder>
+  <Folder Name="/Solution Items/" />
 </Solution>
