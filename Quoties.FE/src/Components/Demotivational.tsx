@@ -1,6 +1,9 @@
 import '../App.css'
 import {useState} from "react";
 import {useQuery} from '@tanstack/react-query'
+import Button from "./Button.tsx";
+import MoodPicker, {type Mood} from './MoodPicker'
+import AddQuoteModal from "./AddQuoteModal.tsx";
 
 type Quote = {
     id: number;
@@ -11,7 +14,9 @@ type Quote = {
 export default function Demotivational() {
     const [usedIds, setUsedIds] = useState<number[]>([]);
     const [quoteId, setQuoteId] = useState<number | null>(null);
-
+    const [selectedMoodId, setSelectedMoodId] = useState<number | null>(null)
+    const [isAddOpen, setIsAddOpen] = useState(false)
+    
     const {data: ids} = useQuery({
         queryKey: ['quote-ids'],
         queryFn: async () => {
@@ -44,8 +49,7 @@ export default function Demotivational() {
 
     return (
         <div className="background-div flex flex-1 flex-col w-full">
-            <h1 className="...">DEMOTIVATIONAL QUOTES</h1>
-
+            <MoodPicker moods={moods} selectedId={selectedMoodId} onSelect={setSelectedMoodId} />
             <div className="text-center p-5 flex flex-1 flex-col items-center">
                 <p className="max-w-[1100px] backdrop-blur-sm rounded-lg text-2xl sm:text-5xl mx-4 my-auto wrap-break-word text-dark">
                     {quote ? quote.content : "Click on the button to get something uninspirational!"}
