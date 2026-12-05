@@ -18,4 +18,8 @@
     <None Remove="Quoties.FE\src\assets\hero.png" />
   </ItemGroup>
 
+  <ItemGroup>
+    <_ContentIncludedByDefault Remove="Pages\Index.cshtml" />
+  </ItemGroup>
+
 </Project>
