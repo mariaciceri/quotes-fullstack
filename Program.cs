@@ -7,7 +7,6 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
-builder.Services.AddRazorPages();
 builder.Services.AddSingleton<IQuotesRepository, QuotesRepository>();
 
 var app = builder.Build();
@@ -20,10 +19,11 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-app.UseStaticFiles();
+app.UseDefaultFiles(); //serves wwwroot/index
+app.UseStaticFiles(); // serves files from wwwroot
 
-app.MapRazorPages();
 app.UseAuthorization();
 app.MapControllers();
+app.MapFallbackToFile("index.html");
 
 app.Run();
