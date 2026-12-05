@@ -1,3 +1,7 @@
 namespace QuotesProject.Models;
 
-public record Quote(int Id, string Content, string Author);
+public class Quote
+{
+    public int Id { get; set; }
+    public string Text { get; set; }
+}
