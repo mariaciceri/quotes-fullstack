@@ -47,13 +47,35 @@ export default function Demotivational() {
             <h1 className="...">DEMOTIVATIONAL QUOTES</h1>
 
             <div className="text-center p-5 flex flex-1 flex-col items-center">
-                <p className="backdrop-blur-sm p-4 rounded-lg text-2xl sm:text-7xl mx-4 sm:mx-32 my-auto wrap-break-word">
+                <p className="max-w-[1100px] backdrop-blur-sm rounded-lg text-2xl sm:text-5xl mx-4 my-auto wrap-break-word text-dark">
                     {quote ? quote.content : "Click on the button to get something uninspirational!"}
                 </p>
-                <button onClick={() => {getRandomQuoteId()}} className="">
-                    New quote
-                </button>
+                <div className="flex w-full flex-col items-center gap-3 sm:grid sm:grid-cols-3 max-w-[1100px]">
+                    <div className="sm:col-start-2 sm:justify-self-center">
+                        <Button
+                            text="New Quote"
+                            onClick={() => getRandomQuoteId()}
+                        />
+                    </div>
+                    <div className="sm:col-start-3 sm:justify-self-end">
+                        <Button
+                            text="Add Quote"
+                            onClick={() => setIsAddOpen(true)}
+                        />
+                    </div>
+                </div>
             </div>
+
+            {isAddOpen && (
+                <AddQuoteModal
+                    moods={moods}
+                    onClose={() => setIsAddOpen(false)}
+                    onSubmit={(newQuote) => {
+                        console.log(newQuote) // later: send it to the API
+                        setIsAddOpen(false)
+                    }}
+                />
+            )}
         </div>
     )
 }
