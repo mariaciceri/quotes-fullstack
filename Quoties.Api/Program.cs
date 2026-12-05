@@ -1,4 +1,5 @@
 using QuotesProject.Data;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,6 +9,9 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 builder.Services.AddSingleton<IQuotesRepository, QuotesRepository>();
+builder.Services.AddDbContext<QuotesDbContext>(opts =>
+    opts.UseSqlServer(builder.Configuration.GetConnectionString("QuotiesDb")));
+
 
 var app = builder.Build();
 
