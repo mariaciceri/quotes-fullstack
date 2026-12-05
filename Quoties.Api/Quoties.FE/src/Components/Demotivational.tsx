@@ -61,7 +61,15 @@ export default function Demotivational() {
             <MoodPicker moods={moods} selectedId={selectedMoodId} onSelect={setSelectedMoodId} />
             <div className="text-center p-5 flex flex-1 flex-col items-center">
                 <p className="max-w-[1100px] backdrop-blur-sm rounded-lg text-2xl sm:text-5xl mx-4 my-auto wrap-break-word text-dark">
-                    {quote ? quote.content : "Click on the button to get something uninspirational!"}
+                    {quote ? 
+                        <div>
+                            {quote.content} 
+                            <Button 
+                                text="×"
+                                onClick={() => console.log("CLICK")}
+                            />
+                        </div> :
+                        "Click on the button to get something uninspirational!"}
                 </p>
                 <div className="flex w-full flex-col items-center gap-3 sm:grid sm:grid-cols-3 max-w-[1100px]">
                     <div className="sm:col-start-2 sm:justify-self-center">
