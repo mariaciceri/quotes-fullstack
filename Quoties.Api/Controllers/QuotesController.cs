@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using QuotesProject.Data;
 using QuotesProject.Mapper;
 using QuotesProject.Models;
+using QuotesProject.Services;
 
 namespace QuotesProject.Controllers;
 
@@ -19,12 +20,12 @@ public class QuotesController(IQuotesService service) : ControllerBase
     }
 
     [HttpGet("ids")]
-    public IActionResult GetAllIds()
+    public async Task<IActionResult> GetAllIds(int? moodId)
     {
-        var allIds = repository.GetAllIds();
+        var allIds = await service.GetQuoteIdsAsync(moodId);
         return Ok(allIds);
     }
-    
+
     [HttpPost]
     public async Task<IActionResult> AddQuote(CreateQuoteDto quote)
     {
