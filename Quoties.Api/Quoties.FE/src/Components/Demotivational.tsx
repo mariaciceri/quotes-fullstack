@@ -1,60 +1,22 @@
-import '../App.css'
 import {useState} from "react";
-import {useQuery} from '@tanstack/react-query'
 import Button from "./Button.tsx";
-import MoodPicker, {type Mood} from './MoodPicker'
+import ConfirmDeleteModal from "./ConfirmDeleteModal.tsx";
+import {useAddQuote, useDeleteQuote, useMoods, useQuote, useQuoteIds} from "../Hooks/useQuotes.ts";
+import {useRandomQuote} from "../Hooks/useRandomQuote.ts";
+import MoodPicker from "./MoodPicker.tsx";
 import AddQuoteModal from "./AddQuoteModal.tsx";
 
-const moods: Mood[] = [
-    {id: 1, name: 'Mondayish', description: 'It might not be, but you feel the hell out of it.'},
-    {id: 2, name: 'Low Battery', description: "Running at 1%, about to die, can't perform tasks."},
-    {id: 3, name: 'Overthinking', description: 'Your brain has 47 tabs open, and one of them is playing music.'},
-    {id: 4, name: 'Mildly Doomed', description: 'Nothing is wrong or happening, or is it?'},
-    {id: 5, name: 'Need Snacks', description: 'This is not a mood problem. This is a lunch problem.'},
-]
-
-
-type Quote = {
-    id: number;
-    content: string;
-    author: string;
-}
 
 export default function Demotivational() {
-    const [usedIds, setUsedIds] = useState<number[]>([]);
-    const [quoteId, setQuoteId] = useState<number | null>(null);
     const [selectedMoodId, setSelectedMoodId] = useState<number | null>(null)
     const [isAddOpen, setIsAddOpen] = useState(false)
-    
-    const {data: ids} = useQuery({
-        queryKey: ['quote-ids'],
-        queryFn: async () => {
-            const res = await fetch('/api/quotes/ids')
-            if (!res.ok) throw new Error('Failed to load ids')
-            return (await res.json()) as number[];
-        },
-    })
-
-    const {data: quote} = useQuery({
-        queryKey: ['quote', quoteId],
-        queryFn: async () => {
-            const res = await fetch(`/api/quotes/${quoteId}`)
-            if (!res.ok) throw new Error('Failed to load ids')
-            return (await res.json()) as Quote;
-        },
-        enabled: quoteId !== null,
-    })
-
-    function getRandomQuoteId(): void {
-        if (!ids || ids.length === 0) return;
-
-        const remaining = ids.filter(id => !usedIds.includes(id));
-        const pool = remaining.length > 0 ? remaining : ids;
-        const next = pool[Math.floor(Math.random() * pool.length)];
-
-        setUsedIds(remaining.length > 0 ? [...usedIds, next] : [next]);
-        setQuoteId(next);
-    }
+    const [deleteId, setDeleteId] = useState<number | null>(null);
+    const {data: ids} = useQuoteIds(selectedMoodId)
+    const {data: moods} = useMoods()
+    const {quoteId, next} = useRandomQuote(ids)
+    const {data: quote} = useQuote(quoteId)
+    const addQuote = useAddQuote()
+    const removeQuote = useDeleteQuote()
 
     return (
         <div className="background-div flex flex-1 flex-col w-full">
