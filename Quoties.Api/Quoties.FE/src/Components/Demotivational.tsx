@@ -22,17 +22,28 @@ export default function Demotivational() {
         <div className="background-div flex flex-1 flex-col w-full">
             <MoodPicker moods={moods ?? []} selectedId={selectedMoodId} onSelect={setSelectedMoodId}/>
             <div className="text-center p-5 flex flex-1 flex-col items-center">
-                <p className="max-w-[1100px] backdrop-blur-sm rounded-lg text-2xl sm:text-5xl mx-4 my-auto wrap-break-word text-dark">
-                    {quote ? 
-                        <div>
-                            {quote.content} 
-                            <Button 
-                                text="×"
-                                onClick={() => console.log("CLICK")}
-                            />
-                        </div> :
-                        "Click on the button to get something uninspirational!"}
-                </p>
+                <div
+                    className="max-w-[1100px] backdrop-blur-sm rounded-lg text-2xl sm:text-5xl mx-4 my-auto wrap-break-word text-dark">
+                    {ids?.length === 0 ?
+                        <p>No quotes for this mood, try another one or add one yourself.</p>
+                        :
+                        <>
+                            {quote ?
+                                <div>
+                                    {quote.content}
+                                    <button
+                                        type="button" 
+                                        aria-label="Delete quote"
+                                        onClick={() => setDeleteId(quote.id)}
+                                    >
+                                        ×
+                                    </button>
+                                </div> :
+                                "Click on the button to get something uninspirational!"
+                            }
+                        </>
+                    }
+                </div>
                 <div className="flex w-full flex-col items-center gap-3 sm:grid sm:grid-cols-3 max-w-[1100px]">
                     <div className="sm:col-start-2 sm:justify-self-center">
                         <Button
