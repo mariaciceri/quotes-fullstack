@@ -9,13 +9,13 @@ namespace QuotesProject.Controllers;
 [Route("api/[controller]")]
 public class QuotesController(IQuotesService service) : ControllerBase
 {
-    [HttpGet("{id}")]
-    public IActionResult GetById(int id)
+    [HttpGet("{id:int}")]
+    public async Task<IActionResult> GetById(int id)
     {
-        var quote = repository.GetQuote(id);
+        var quote = await service.GetQuoteAsync(id);
         if (quote == null) return NotFound();
-        
-        return Ok(QuoteMapper.ToQuote(quote));
+
+        return Ok(quote.ToQuote());
     }
 
     [HttpGet("ids")]
