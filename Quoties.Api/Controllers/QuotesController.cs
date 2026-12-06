@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Mvc;
-using QuotesProject.Data;
 using QuotesProject.Mapper;
 using QuotesProject.Models;
 using QuotesProject.Services;
@@ -48,17 +47,10 @@ public class QuotesController(IQuotesService service) : ControllerBase
         }
     }
 
-    [HttpPut("{id}")]
-    public IActionResult UpdateQuote(int id)
-    {
-        return Ok("Hello World!");
-    }
-    
-    [HttpDelete("{id}")]
+    [HttpDelete("{id:int}")]
     public async Task<IActionResult> DeleteQuote(int id)
     {
-        var deleted = await repository.Delete(id);
+        var deleted = await service.DeleteAsync(id);
         return deleted ? NoContent() : NotFound();
     }
-    
 }
