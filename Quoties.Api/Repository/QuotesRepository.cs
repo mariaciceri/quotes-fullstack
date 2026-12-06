@@ -22,13 +22,11 @@ public class QuotesRepository(QuotesDbContext context) : IQuotesRepository
             .FirstOrDefaultAsync(q => q.Id == id);
     }
 
-    public async Task<QuoteEntity> Create(QuoteEntity quote)
+    public Task<List<Mood>> GetMoodsAsync()
     {
-        quote.Id = _quotes.Count == 0 ? 1 : _quotes.Max(q => q.Id) + 1;
-        _quotes.Add(quote);
-        await File.WriteAllTextAsync(_path, JsonSerializer.Serialize(_quotes, Options));
-        
-        return quote;
+        return context.Moods
+            .AsNoTracking()
+            .ToListAsync();
     }
 
     public async Task<bool> Delete(int id)
