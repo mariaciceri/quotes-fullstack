@@ -75,6 +75,26 @@ export default function Demotivational() {
                     isPending={addQuote.isPending}
                 />
             )}
+
+            {deleteId !== null && (
+                <ConfirmDeleteModal
+                    quoteText={quote?.content ?? ""}
+                    onConfirm={() =>
+                        removeQuote.mutate(deleteId, {
+                            onSuccess: (_, id) => {
+                                setDeleteId(null);
+                                next(id)
+                            },
+                        })
+                    }
+                    onCancel={() => {
+                        setDeleteId(null)
+                        removeQuote.reset()
+                    }}
+                    isPending={removeQuote.isPending}
+                />
+            )}
+
         </div>
     )
 }
