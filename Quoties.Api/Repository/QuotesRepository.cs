@@ -34,6 +34,13 @@ public class QuotesRepository(QuotesDbContext context) : IQuotesRepository
         return context.Authors.FirstOrDefaultAsync(a => a.Name == name);
     }
 
+    public async Task<Quote> CreateAsync(Quote quote)
+    {
+        context.Quotes.Add(quote);
+        await context.SaveChangesAsync();
+        return quote;
+    }
+
     public async Task<bool> DeleteAsync(int id)
     {
         var quote = await context.Quotes.FindAsync(id);
