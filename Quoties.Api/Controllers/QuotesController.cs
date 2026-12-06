@@ -7,7 +7,7 @@ namespace QuotesProject.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class QuotesController(IQuotesRepository repository) : ControllerBase
+public class QuotesController(IQuotesService service) : ControllerBase
 {
     [HttpGet("{id}")]
     public IActionResult GetById(int id)
