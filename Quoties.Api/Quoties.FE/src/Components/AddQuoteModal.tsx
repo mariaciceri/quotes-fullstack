@@ -12,6 +12,7 @@ type AddQuoteModalProps = {
     moods: Mood[]
     onClose: () => void
     onSubmit: (quote: NewQuote) => void
+    isPending: boolean
 }
 
 const fieldStyle =
@@ -19,7 +20,7 @@ const fieldStyle =
 
 const labelStyle = 'm-1 block px-3 text-xs font-medium uppercase tracking-widest text-dark/70'
 
-export default function AddQuoteModal({moods, onClose, onSubmit}: AddQuoteModalProps) {
+export default function AddQuoteModal({moods, onClose, onSubmit, isPending}: AddQuoteModalProps) {
     const [content, setContent] = useState('')
     const [author, setAuthor] = useState('')
     const [moodId, setMoodId] = useState<number | null>(null)
@@ -117,7 +118,8 @@ export default function AddQuoteModal({moods, onClose, onSubmit}: AddQuoteModalP
                 {error && <p className="mt-2 text-center text-sm text-dark">{error}</p>}
 
                 <div className="mt-4 flex justify-center">
-                    <Button text="Demotivate Someone" onClick={handleSubmit} />
+                    <Button text={isPending ? 'Sending...' : 'Demotivate Someone'} 
+                            onClick={handleSubmit} disabled={isPending}/>
                 </div>
             </div>
         </div>
