@@ -1,19 +1,17 @@
-using System.Text.Json;
-using QuotesProject.Mapper;
+using Microsoft.EntityFrameworkCore;
 using QuotesProject.Models;
 
 namespace QuotesProject.Data;
 
-public class QuotesRepository : IQuotesRepository
+public class QuotesRepository(QuotesDbContext context) : IQuotesRepository
 {
-    private readonly string _path;
-    private readonly List<QuoteEntity> _quotes;
-
-    public QuotesRepository(IWebHostEnvironment env)
+    public Task<List<int>> GetQuoteIdsAsync(int? moodId)
     {
-        _path = Path.Combine(env.ContentRootPath, "Data", "quotes.json");
-        var json = File.ReadAllText(_path);
-        _quotes = JsonSerializer.Deserialize<List<QuoteEntity>>(json, Options) ?? new();
+        return context.Quotes
+            .AsNoTracking()
+            .Where(q => moodId == null || q.MoodId == moodId)
+            .Select(q => q.Id)
+            .ToListAsync();
     }
 
     public List<int> GetAllIds()
