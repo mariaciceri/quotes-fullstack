@@ -20,7 +20,7 @@ export default function Demotivational() {
 
     return (
         <div className="background-div flex flex-1 flex-col w-full">
-            <MoodPicker moods={moods} selectedId={selectedMoodId} onSelect={setSelectedMoodId} />
+            <MoodPicker moods={moods ?? []} selectedId={selectedMoodId} onSelect={setSelectedMoodId}/>
             <div className="text-center p-5 flex flex-1 flex-col items-center">
                 <p className="max-w-[1100px] backdrop-blur-sm rounded-lg text-2xl sm:text-5xl mx-4 my-auto wrap-break-word text-dark">
                     {quote ? 
