@@ -14,20 +14,12 @@ public class QuotesRepository(QuotesDbContext context) : IQuotesRepository
             .ToListAsync();
     }
 
-    public List<int> GetAllIds()
+    public Task<Quote?> GetQuoteAsync(int id)
     {
-        return _quotes.Select(x => x.Id).ToList();
-    }
-    
-    public QuoteEntity? GetQuote(int id)
-    {
-        var quote = _quotes.Find(x => x.Id == id);
-        if (quote == null)
-        {
-            return null;
-        }
-
-        return quote;
+        return context.Quotes
+            .Include(q => q.Author)
+            .Include(q => q.Mood)
+            .FirstOrDefaultAsync(q => q.Id == id);
     }
 
     public async Task<QuoteEntity> Create(QuoteEntity quote)
