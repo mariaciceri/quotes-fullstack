@@ -62,12 +62,17 @@ export default function Demotivational() {
 
             {isAddOpen && (
                 <AddQuoteModal
-                    moods={moods}
-                    onClose={() => setIsAddOpen(false)}
-                    onSubmit={(newQuote) => {
-                        console.log(newQuote) // later: send it to the API
+                    moods={moods ?? []}
+                    onClose={() => {
                         setIsAddOpen(false)
+                        addQuote.reset()
                     }}
+                    onSubmit={(newQuote) =>
+                        addQuote.mutate(newQuote, {
+                            onSuccess: () => setIsAddOpen(false),
+                        })
+                    }
+                    isPending={addQuote.isPending}
                 />
             )}
         </div>
