@@ -95,6 +95,8 @@ export default function Demotivational() {
                 />
             )}
 
+            {addQuote.isError && <p className="text-center">Could not add quote</p>}
+            {removeQuote.isError && <p className="text-center">Could not delete quote</p>}
         </div>
     )
 }
