@@ -29,22 +29,9 @@ public class QuotesRepository(QuotesDbContext context) : IQuotesRepository
             .ToListAsync();
     }
 
-    public async Task<bool> Delete(int id)
+    public Task<Author?> FindAuthorByNameAsync(string name)
     {
-        var quote = _quotes.Find(x => x.Id == id);
-        if (quote == null) 
-        {
-            return false;
-        }
-        _quotes.Remove(quote);
-        await File.WriteAllTextAsync(_path, JsonSerializer.Serialize(_quotes, Options));
-        return true;
+        return context.Authors.FirstOrDefaultAsync(a => a.Name == name);
     }
-    
-    private static readonly JsonSerializerOptions Options = new()
-    {
-        PropertyNameCaseInsensitive = true,
-        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-        WriteIndented = true
-    };
+
 }
