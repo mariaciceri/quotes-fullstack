@@ -34,4 +34,13 @@ public class QuotesRepository(QuotesDbContext context) : IQuotesRepository
         return context.Authors.FirstOrDefaultAsync(a => a.Name == name);
     }
 
+    public async Task<bool> DeleteAsync(int id)
+    {
+        var quote = await context.Quotes.FindAsync(id);
+        if (quote is null) return false;
+
+        context.Quotes.Remove(quote);
+        await context.SaveChangesAsync();
+        return true;
+    }
 }
