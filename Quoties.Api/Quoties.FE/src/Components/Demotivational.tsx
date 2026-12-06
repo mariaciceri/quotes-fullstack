@@ -48,7 +48,7 @@ export default function Demotivational() {
                     <div className="sm:col-start-2 sm:justify-self-center">
                         <Button
                             text="New Quote"
-                            onClick={() => getRandomQuoteId()}
+                            onClick={() => next()}
                         />
                     </div>
                     <div className="sm:col-start-3 sm:justify-self-end">
