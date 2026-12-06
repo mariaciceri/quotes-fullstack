@@ -27,13 +27,25 @@ public class QuotesController(IQuotesService service) : ControllerBase
     }
 
     [HttpPost]
-    public async Task<IActionResult> AddQuote(CreateQuoteDto quote)
+    public async Task<IActionResult> AddQuote(CreateQuoteRequest quote)
     {
-        var newQuote = await repository.Create(QuoteMapper.ToEntity(quote));
-        return CreatedAtAction(
-            nameof(GetById),
-            new { id = newQuote.Id },
-            QuoteMapper.ToQuote(newQuote));
+        try
+        {
+            var newQuote = await service.CreateAsync(
+                quote.Content,
+                quote.Author,
+                quote.MoodId
+            );
+
+            return CreatedAtAction(
+                nameof(GetById),
+                new { id = newQuote.Id },
+                QuoteMapper.ToQuote(newQuote));
+        }
+        catch(ArgumentException e)
+        {
+            return BadRequest(new { error = e.Message });
+        }
     }
 
     [HttpPut("{id}")]
