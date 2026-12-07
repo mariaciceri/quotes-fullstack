@@ -20,4 +20,15 @@ public class QuotesRepositoryTests(DatabaseFixture fixture)
         Assert.Equal("Mondayish", quote.Mood.MoodType);
     }
 
+    [Fact]
+    public async Task GetQuoteIds_WithoutMood_ReturnsAllSeededQuotes()
+    {
+        using var context = fixture.CreateContext();
+        var repository = new QuotesProject.Data.QuotesRepository(context);
+
+        var ids = await repository.GetQuoteIdsAsync(null);
+
+        Assert.Equal(QuoteSeed.All.Length, ids.Count);
+    }
+
 }
