@@ -13,4 +13,15 @@ public class QuotesServiceTests
     {
         _service = new QuotesService(_repository);
     }
+    
+    [Fact]
+    public async Task CreateAsync_QuoteLongerThan200_Throws()
+    {
+        var tooLong = new string('a', 201);
+
+        await Assert.ThrowsAsync<ArgumentException>(
+            () => _service.CreateAsync(tooLong, "Someone", null));
+
+        Assert.Null(_repository.CreatedQuote); 
+    }
 }
