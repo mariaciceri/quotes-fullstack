@@ -7,29 +7,11 @@
 namespace QuotesProject.Migrations
 {
     /// <inheritdoc />
-    public partial class AddStringLengthConstraint : Migration
+    public partial class SeedData : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.AlterColumn<string>(
-                name: "Text",
-                table: "Quotes",
-                type: "nvarchar(200)",
-                maxLength: 200,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "nvarchar(max)");
-
-            migrationBuilder.AlterColumn<string>(
-                name: "Name",
-                table: "Authors",
-                type: "nvarchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "nvarchar(450)");
-
             migrationBuilder.InsertData(
                 table: "Authors",
                 columns: new[] { "Id", "Name" },
@@ -678,24 +660,6 @@ namespace QuotesProject.Migrations
                 table: "Moods",
                 keyColumn: "Id",
                 keyValue: 5);
-
-            migrationBuilder.AlterColumn<string>(
-                name: "Text",
-                table: "Quotes",
-                type: "nvarchar(max)",
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "nvarchar(200)",
-                oldMaxLength: 200);
-
-            migrationBuilder.AlterColumn<string>(
-                name: "Name",
-                table: "Authors",
-                type: "nvarchar(450)",
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "nvarchar(50)",
-                oldMaxLength: 50);
         }
     }
 }

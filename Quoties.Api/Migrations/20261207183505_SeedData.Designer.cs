@@ -11,8 +11,8 @@ using QuotesProject.Data;
 namespace QuotesProject.Migrations
 {
     [DbContext(typeof(QuotesDbContext))]
-    [Migration("20261206082615_AddStringLengthConstraint")]
-    partial class AddStringLengthConstraint
+    [Migration("20261207183505_SeedData")]
+    partial class SeedData
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

@@ -11,8 +11,8 @@ using QuotesProject.Data;
 namespace QuotesProject.Migrations
 {
     [DbContext(typeof(QuotesDbContext))]
-    [Migration("20261206080625_AddNavigationBetweenTables")]
-    partial class AddNavigationBetweenTables
+    [Migration("20261207183430_AddLengthContraintsToAuthorAndQuote")]
+    partial class AddLengthContraintsToAuthorAndQuote
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -34,7 +34,8 @@ namespace QuotesProject.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(450)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.HasKey("Id");
 
@@ -81,7 +82,8 @@ namespace QuotesProject.Migrations
 
                     b.Property<string>("Text")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
                     b.HasKey("Id");
 

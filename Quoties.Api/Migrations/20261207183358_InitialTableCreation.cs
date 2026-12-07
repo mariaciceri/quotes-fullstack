@@ -5,7 +5,7 @@
 namespace QuotesProject.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialTables : Migration
+    public partial class InitialTableCreation : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -45,11 +45,22 @@ namespace QuotesProject.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Text = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     AuthorId = table.Column<int>(type: "int", nullable: false),
-                    MoodId = table.Column<int>(type: "int", nullable: false)
+                    MoodId = table.Column<int>(type: "int", nullable: true)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Quotes", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Quotes_Authors_AuthorId",
+                        column: x => x.AuthorId,
+                        principalTable: "Authors",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_Quotes_Moods_MoodId",
+                        column: x => x.MoodId,
+                        principalTable: "Moods",
+                        principalColumn: "Id");
                 });
 
             migrationBuilder.CreateIndex(
@@ -57,19 +68,29 @@ namespace QuotesProject.Migrations
                 table: "Authors",
                 column: "Name",
                 unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Quotes_AuthorId",
+                table: "Quotes",
+                column: "AuthorId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Quotes_MoodId",
+                table: "Quotes",
+                column: "MoodId");
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
+                name: "Quotes");
+
+            migrationBuilder.DropTable(
                 name: "Authors");
 
             migrationBuilder.DropTable(
                 name: "Moods");
-
-            migrationBuilder.DropTable(
-                name: "Quotes");
         }
     }
 }

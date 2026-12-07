@@ -11,8 +11,8 @@ using QuotesProject.Data;
 namespace QuotesProject.Migrations
 {
     [DbContext(typeof(QuotesDbContext))]
-    [Migration("20261206080031_InitialTables")]
-    partial class InitialTables
+    [Migration("20261207183358_InitialTableCreation")]
+    partial class InitialTableCreation
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -76,7 +76,7 @@ namespace QuotesProject.Migrations
                     b.Property<int>("AuthorId")
                         .HasColumnType("int");
 
-                    b.Property<int>("MoodId")
+                    b.Property<int?>("MoodId")
                         .HasColumnType("int");
 
                     b.Property<string>("Text")
@@ -85,7 +85,38 @@ namespace QuotesProject.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("AuthorId");
+
+                    b.HasIndex("MoodId");
+
                     b.ToTable("Quotes");
+                });
+
+            modelBuilder.Entity("QuotesProject.Models.Quote", b =>
+                {
+                    b.HasOne("QuotesProject.Models.Author", "Author")
+                        .WithMany("Quotes")
+                        .HasForeignKey("AuthorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("QuotesProject.Models.Mood", "Mood")
+                        .WithMany("Quotes")
+                        .HasForeignKey("MoodId");
+
+                    b.Navigation("Author");
+
+                    b.Navigation("Mood");
+                });
+
+            modelBuilder.Entity("QuotesProject.Models.Author", b =>
+                {
+                    b.Navigation("Quotes");
+                });
+
+            modelBuilder.Entity("QuotesProject.Models.Mood", b =>
+                {
+                    b.Navigation("Quotes");
                 });
 #pragma warning restore 612, 618
         }
