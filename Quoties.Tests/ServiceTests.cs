@@ -24,4 +24,14 @@ public class QuotesServiceTests
 
         Assert.Null(_repository.CreatedQuote); 
     }
+
+    [Fact]
+    public async Task CreateAsync_EmptyAuthor_Throws()
+    {
+        await Assert.ThrowsAsync<ArgumentException>(
+            () => _service.CreateAsync("A quote", "   ", null));
+
+        Assert.Null(_repository.CreatedQuote);
+    }
+
 }
