@@ -3,4 +3,5 @@
     <Project Path="Quoties.Api/QuotesProject.csproj" />
   </Folder>
   <Folder Name="/Solution Items/" />
+  <Project Path="Quoties.Tests/Quoties.Tests.csproj" />
 </Solution>
