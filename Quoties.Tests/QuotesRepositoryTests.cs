@@ -30,5 +30,26 @@ public class QuotesRepositoryTests(DatabaseFixture fixture)
 
         Assert.Equal(QuoteSeed.All.Length, ids.Count);
     }
+    [Fact]
+    public async Task CreateAsync_SavesTheQuoteWithItsAuthor()
+    {
+        using var context = fixture.CreateContext();
+        using var tx = await context.Database.BeginTransactionAsync();
+        var repository = new QuotesProject.Data.QuotesRepository(context);
 
+        var created = await repository.CreateAsync(new Quote
+        {
+            Text = "Test quote",
+            MoodId = 2,
+            Author = new Author { Name = "Test Author" }
+        });
+
+        context.ChangeTracker.Clear();
+        var saved = await repository.GetQuoteAsync(created.Id);
+
+        Assert.NotNull(saved);
+        Assert.Equal("Test quote", saved.Text);
+        Assert.Equal("Test Author", saved.Author.Name);
+        Assert.Equal(2, saved.MoodId);
+    }
 }
